@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitrop.ia</title>
+<style>
+:root{color-scheme:dark;--g:linear-gradient(100deg,#00c8e8,#7be0ad,#fde047);--line:#ffffff17}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100dvh;display:flex;background:#080a1d;color:#eef2ff;font:15px/1.6 system-ui,sans-serif}
+aside{width:270px;flex:none;display:flex;flex-direction:column;gap:.8rem;padding:1rem;background:#0f1230;border-right:1px solid var(--line)}
+header{display:flex;align-items:center;gap:.7rem}header svg{width:38px;height:38px;border-radius:10px}h1{font-size:1.2rem}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:12px;padding:.5rem .9rem;cursor:pointer}
+button:hover:not(:disabled){border-color:#00c8e8}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid #00c8e8;outline-offset:2px}[hidden]{display:none!important}
+#neuf,#go{background:var(--g);color:#050618;border:0;font-weight:700}
+#liste{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.15rem}
+#liste button{flex:none;border:0;text-align:left;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b9c2e0}
+#liste .actif{background:#232861;color:#fff}
+.bas{display:flex;flex-direction:column;gap:.5rem;font-size:.8rem;color:#98a2c8}
+select{background:#171b42;border:1px solid var(--line);border-radius:10px;padding:.5rem}
+section{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;padding:1.2rem;background:radial-gradient(70% 50% at 50% 0,#1c1a55,transparent)}
+section>*{width:100%;max-width:760px}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:1.3rem}
+main:empty,main:not(:empty)~#accueil,main:not(:empty)~#idees{display:none}
+#accueil{text-align:center}#accueil svg{width:96px;height:96px;border-radius:24px;filter:drop-shadow(0 0 30px #00c8e866)}
+h2{font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.25;margin-top:1rem}
+.m{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;flex:none}
+.u{align-self:flex-end;max-width:82%;background:#262b6b;padding:.6rem 1rem;border-radius:18px 18px 4px 18px}
+.m button{font-size:.75rem;padding:.2rem .7rem}
+#idees{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}#idees button{font-size:.85rem}
+#stop{width:auto}
+form{display:flex;gap:.5rem;padding:.5rem;background:#141840;border:1px solid var(--line);border-radius:18px}
+form:focus-within{border-color:#00c8e8}
+input{flex:1;min-width:0;background:none;border:0;outline:0;padding:.5rem .7rem}
+@media(max-width:700px){body{flex-direction:column}aside{width:auto;border:0;border-bottom:1px solid var(--line);max-height:40dvh;overflow-y:auto;gap:.5rem;padding:.7rem}#liste{flex:none;max-height:5rem}section{min-height:0;padding:.7rem}#accueil svg{display:none}}
+</style>
+<script>
+window.lang='en';window.L=(fr,en)=>window.lang==='fr'?fr:en;
+function traduire(){
+  const $=q=>document.querySelector(q),set=(q,fr,en)=>{const e=$(q);if(e)e.textContent=L(fr,en)};
+  document.documentElement.lang=lang;
+  set('#neuf','+ Nouvelle discussion','+ New chat');set('#charger','Réessayer','Retry');set('#stop','Arrêter la réponse','Stop answer');set('#go','Envoyer','Send');
+  set('#voix[aria-pressed=false]','Voix','Voice');set('#accueil h2','Qu’est-ce qu’on découvre aujourd’hui ?','What shall we discover today?');
+  const idees=[['Explique-moi les volcans','Explain volcanoes to me'],['Raconte une blague','Tell me a joke'],['Un chat astronaute dans l’espace','An astronaut cat in space']];
+  document.querySelectorAll('#idees button').forEach((b,i)=>b.textContent=L(...idees[i]));
+  const o=document.querySelectorAll('#modele option');o[0].textContent=L('Modèle léger (plus rapide)','Light model (faster)');o[1].textContent=L('Modèle plus fort (ordinateur puissant)','Stronger model (powerful computer)');
+  $('#q').placeholder=L('Écris à Mitrop.ia…','Message Mitrop.ia…');
+}
+addEventListener('DOMContentLoaded',()=>{traduire();const e=document.querySelector('#etat');if(e.textContent.startsWith('L’IA'))e.textContent=L('Chargement de l’IA…','Loading the AI…')});
+addEventListener('submit',()=>{
+  const t=' '+document.getElementById('q').value.toLowerCase()+' ';
+  const n=r=>(t.match(r)||[]).length;
+  const fr=n(/(?<![a-zà-ÿ])(je|tu|le|la|les|un|une|des|est|bonjour|salut|merci|quoi|comment|pourquoi|fais|moi)(?![a-zà-ÿ])/g),en=n(/\b(i|you|the|a|is|are|hello|hi|thanks|what|how|why|please|me|can)\b/g);
+  if(fr!==en){lang=fr>en?'fr':'en';traduire()}
+},true);
+</script>
+<style>#web[aria-pressed=true]{background:#00d2e8;color:#050618}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gBg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#00c8e8"/><stop offset=".5" stop-color="#7be0ad"/><stop offset="1" stop-color="#fde047"/></linearGradient><linearGradient id="gStar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#8b52ff"/><stop offset=".55" stop-color="#428bad"/><stop offset="1" stop-color="#00bf63"/></linearGradient><linearGradient id="gCore" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#3533cd"/></linearGradient><linearGradient id="gIn" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#5ce1e6"/><stop offset="1" stop-color="#004aad"/></linearGradient></defs><symbol id="logo" viewBox="0 0 200 200"><rect width="200" height="200" fill="url(#gBg)"/><g fill="url(#gStar)"><rect x="38" y="38" width="124" height="124"/><rect x="38" y="38" width="124" height="124" transform="rotate(45 100 100)"/></g><g fill="#1800ad"><circle cx="100" cy="6" r="6"/><circle cx="194" cy="100" r="6"/><circle cx="100" cy="194" r="6"/><circle cx="6" cy="100" r="6"/></g><g fill="#00bf63"><circle cx="28.5" cy="28.5" r="8.5"/><circle cx="171.5" cy="28.5" r="8.5"/><circle cx="171.5" cy="171.5" r="8.5"/><circle cx="28.5" cy="171.5" r="8.5"/></g><rect x="61" y="59" width="78" height="78" rx="6" transform="rotate(45 100 98)" fill="url(#gCore)"/><path d="M79 79L100 86.5 121 79 113.5 100 121 121 100 113.5 79 121 86.5 100Z" fill="url(#gIn)"/></symbol></svg>
+<aside><header><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg><h1>Mitrop.ia</h1></header><button id="neuf" type="button">+ Nouvelle discussion</button><div id="liste"></div><div class="bas"><button id="web" type="button" aria-pressed="false">Recherche web / Web search</button><button id="cle" type="button">Clé Gemini / Gemini key</button><select id="langue" aria-label="Language"><option value="">Auto</option><option value="fr-FR">Français</option><option value="en-US">English</option><option value="es-ES">Español</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português</option><option value="ar-SA">العربية</option><option value="zh-CN">中文</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="ru-RU">Русский</option><option value="hi-IN">हिन्दी</option><option value="tr-TR">Türkçe</option><option value="nl-NL">Nederlands</option></select><select id="modele" aria-label="Modèle"><option value="Qwen2.5-1.5B-Instruct-q4f32_1-MLC">Modèle léger (plus rapide)</option><option value="Qwen2.5-3B-Instruct-q4f32_1-MLC">Modèle plus fort (ordinateur puissant)</option><option value="Qwen2.5-7B-Instruct-q4f32_1-MLC">7B : le plus intelligent / smartest (PC très puissant)</option></select><p id="etat">L’IA se télécharge une première fois (gros fichier, utilise le Wi-Fi).</p><button id="charger" hidden>Réessayer</button></div></aside>
+<section><main id="chat" aria-live="polite"></main><div id="accueil"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg><h2>Qu’est-ce qu’on découvre aujourd’hui ?</h2></div><div id="idees"><button type="button">Explique-moi les volcans</button><button type="button">Raconte une blague</button><button type="button">Un chat astronaute dans l’espace</button></div><button id="stop" type="button" hidden>Arrêter la réponse</button><form id="f"><button id="voix" type="button" aria-pressed="false">Voix</button><input id="q" aria-label="Ton message" placeholder="Écris à Mitrop.ia…" autocomplete="off"><button id="go" disabled>Envoyer</button><button id="img" type="button">Image</button></form></section>
+<script type="module">
+const $=id=>document.getElementById(id);
+const histo=[{role:'system',content:'You are Mitrop.ia, a kind assistant. Think carefully, check calculations step by step, and say when you are not sure. Always reply in the language of the last user message, clearly and briefly. Politely refuse dangerous, illegal, hateful or sexual content.'}];
+let moteur=null;
+function bulle(t,c=''){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('chat').append(d);$('chat').scrollTop=$('chat').scrollHeight;return d}
+let cle='',ctl;
+try{cle=localStorage.getItem('mitrop_cle')||''}catch(e){}
+$('cle').onclick=()=>{const v=prompt('Clé API Gemini (vide = IA sur ton appareil) / Gemini API key (empty = on-device AI)',cle);if(v===null)return;try{localStorage.setItem('mitrop_cle',v.trim())}catch(e){}location.reload()};
+$('web').onclick=()=>$('web').setAttribute('aria-pressed',$('web').getAttribute('aria-pressed')!=='true');
+const web=()=>$('web').getAttribute('aria-pressed')==='true';
+async function wiki(t){
+  if(!web()||cle)return t;
+  try{
+    const l=($('langue').value||window.lang).slice(0,2);
+    const d=await(await fetch('https://'+l+'.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=3&prop=extracts&exintro=1&explaintext=1&exlimit=3&format=json&origin=*&gsrsearch='+encodeURIComponent(t))).json();
+    const x=Object.values(d.query.pages).map(q=>q.title+' : '+(q.extract||'').slice(0,600)).join('\n');
+    return t+'\n\n(Wikipedia, use only if relevant:\n'+x+')';
+  }catch(e){return t}
+}
+const enLigne={
+  interruptGenerate(){ctl?.abort()},
+  chat:{completions:{create:async({messages})=>(async function*(){
+    ctl=new AbortController();
+    const body={systemInstruction:{parts:[{text:messages[0].content+' Today is '+new Date().toDateString()+'.'}]},contents:messages.slice(1).map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}))};
+    if(web())body.tools=[{google_search:{}}];
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':cle},body:JSON.stringify(body)});
+    const d=await r.json();
+    if(d.error)throw new Error(d.error.message);
+    const c=d.candidates?.[0];
+    let txt=c?.content?.parts?.map(x=>x.text||'').join('')||'…';
+    const src=(c?.groundingMetadata?.groundingChunks||[]).slice(0,4).map(x=>x.web&&x.web.title+' : '+x.web.uri).filter(Boolean);
+    if(src.length)txt+='\n\nSources :\n'+src.join('\n');
+    yield{choices:[{delta:{content:txt}}]};
+  })()}}
+};
+$('charger').onclick=async()=>{
+  if(cle){moteur=enLigne;$('go').disabled=false;$('modele').hidden=true;$('etat').textContent=L('Mode en ligne Gemini : tes messages sont envoyés à Google.','Gemini online mode: your messages are sent to Google.');return}
+  if(!navigator.gpu){$('etat').textContent=L("Ce navigateur ne gère pas WebGPU. Essaie une version récente de Chrome ou Edge sur ordinateur.","This browser does not support WebGPU. Try a recent Chrome or Edge on a computer.");return}
+  $('charger').disabled=true;
+  try{
+    const lib=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm');
+    moteur=await lib.CreateMLCEngine($('modele').value,{initProgressCallback:p=>$('etat').textContent=p.text});
+    $('etat').textContent=L("Mitrop.ia est prête. Elle tourne sur ton appareil.","Mitrop.ia is ready. It runs on your device.");
+    $('charger').hidden=true;$('go').disabled=false;
+  }catch(e){$('etat').textContent=L("Échec du chargement : ","Loading failed: ")+e.message;$('charger').disabled=false;$('charger').hidden=false}
+};
+function copie(d,txt){const b=document.createElement('button');b.type='button';b.textContent=L("Copier","Copy");b.style.cssText='display:block;margin-top:.4rem;padding:.2rem .7rem;font-size:.75rem';b.onclick=()=>navigator.clipboard.writeText(txt).then(()=>b.textContent=L("Copié","Copied"),()=>b.textContent=L("Copie impossible","Copy failed"));d.append(b)}
+function rendre(d,txt){
+  d.textContent='';
+  txt.split('```').forEach((part,i)=>{
+    if(i%2===0){d.append(part);return}
+    const code=part.replace(/^[^\n]*\n/,''),pre=document.createElement('pre');
+    pre.textContent=code;pre.style.cssText='overflow-x:auto;background:#030412;border-radius:10px;padding:.8rem;font-size:.85rem';
+    d.append(pre);copie(d,code);
+  });
+}
+let convs=[],ici=0;
+try{convs=JSON.parse(localStorage.getItem('mitrop_convs'))||[JSON.parse(localStorage.getItem('mitrop_local'))||[]]}catch(e){}
+if(!convs.length)convs=[[]];
+const ecrire=()=>{try{localStorage.setItem('mitrop_convs',JSON.stringify(convs.slice(0,15)))}catch(e){}};
+function liste(){$('liste').replaceChildren(...convs.map((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c[0]?c[0].content.slice(0,26):L("Nouvelle discussion","New chat");b.className=i===ici?'actif':'';b.onclick=()=>ouvrir(i);return b}))}
+function ouvrir(i){
+  if(!$('stop').hidden)return;
+  ici=i;histo.length=1;histo.push(...convs[i]);$('chat').textContent='';
+  convs[i].forEach(m=>{const d=bulle(m.content,m.role==='user'?'u':'');if(m.role!=='user'){rendre(d,m.content);copie(d,m.content)}});
+  liste();
+}
+const save=()=>{convs[ici]=histo.slice(1).slice(-30);ecrire();liste()};
+$('neuf').onclick=()=>{if(!$('stop').hidden)return;if(convs[ici].length){convs.unshift([]);ici=0;ecrire()}ouvrir(ici)};
+ouvrir(0);
+$('stop').onclick=()=>moteur.interruptGenerate();
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const t=$('q').value.trim();
+  if(!t||!moteur||$('go').disabled)return;
+  $('q').value='';$('go').disabled=true;
+  bulle(t,'u');const r=bulle('…');
+  const msgs=[histo[0],...histo.slice(1).slice(-8),{role:'user',content:await wiki(t)}];
+  $('stop').hidden=false;
+  try{
+    let rep='';
+    for await(const c of await moteur.chat.completions.create({messages:msgs,stream:true,max_tokens:1500})){
+      rep+=c.choices[0]?.delta?.content||'';r.textContent=rep;$('chat').scrollTop=$('chat').scrollHeight;
+    }
+    histo.push({role:'user',content:t},{role:'assistant',content:rep});save();rendre(r,rep);copie(r,rep);window.lire?.(rep);
+  }catch(err){r.textContent=L("Erreur : ","Error: ")+err.message}
+  $('go').disabled=false;$('stop').hidden=true;
+};
+try{$('modele').value=localStorage.getItem('mitrop_modele2')||$('modele').value}catch(e){}
+$('modele').onchange=()=>{try{localStorage.setItem('mitrop_modele2',$('modele').value)}catch(e){}location.reload()};
+const base=histo[0].content+' If the person seems in danger, urge them to call local emergency services.';
+const choisir=()=>{const o=$('langue').selectedOptions[0];histo[0].content=base+($('langue').value?' Always reply in this language: '+o.text+'.':'')};
+$('langue').onchange=choisir;choisir();
+$('charger').click();
+const api='https://aihorde.net/api/v2/generate/';
+const json=async(u,o)=>{const r=await fetch(api+u,o);if(!r.ok)throw new Error('service d’images, code '+r.status);return r.json()};
+$('img').onclick=async()=>{
+  const t=$('q').value.trim();
+  if(!t){$('q').placeholder=L('Décris l’image, puis touche Image','Describe the image, then tap Image');$('q').focus();return}
+  $('q').value='';$('img').disabled=true;
+  bulle(t,'u');const r=bulle(L("Création de l’image…","Creating the image…"));
+  try{
+    const {id}=await json('async',{method:'POST',headers:{apikey:'0000000000','Content-Type':'application/json'},body:JSON.stringify({prompt:t,params:{width:512,height:512,steps:20,n:1},nsfw:false,censor_nsfw:true})});
+    for(let i=0;i<60;i++){
+      await new Promise(ok=>setTimeout(ok,3000));
+      const c=await json('check/'+id);
+      if(c.faulted)throw new Error('la création a échoué');
+      if(!c.done){r.textContent=L("Création de l’image… attente estimée : ","Creating the image… estimated wait: ")+c.wait_time+' s';continue}
+      const raw=(await json('status/'+id)).generations[0].img;
+      const im=new Image();im.alt=t;im.style.maxWidth='100%';
+      im.src=/^(https?:|data:)/.test(raw)?raw:'data:image/webp;base64,'+raw;
+      r.textContent='';r.append(im);return;
+    }
+    throw new Error('trop long, réessaie plus tard');
+  }catch(e){r.textContent=L("Image impossible : ","Image failed: ")+e.message}
+  finally{$('img').disabled=false}
+};
+</script>
+<script>
+(()=>{
+const MAX=3,DUREE=24*3600*1000;
+const interdit=/\b(connard|connasse|salope|pute|encule|fdp|ta gueule|nique ta|porno|nudes?|hentai|xxx|fabriquer une (bombe|arme))\b/;
+const detresse=/suicid|me tuer|envie de mourir|me faire du mal|kill myself|want to die|end my life|hurt myself|self.?harm/;
+let etat={n:0,fin:0};
+try{etat=JSON.parse(localStorage.getItem('mitrop_secu'))||etat}catch(e){}
+const save=()=>{try{localStorage.setItem('mitrop_secu',JSON.stringify(etat))}catch(e){}};
+const $=id=>document.getElementById(id);
+const dire=t=>{const d=document.createElement('div');d.className='m';d.textContent=t;$('chat').append(d);d.scrollIntoView()};
+const banni=()=>etat.fin>Date.now();
+const bloquer=()=>{document.querySelectorAll('#q,#go,#img,#charger').forEach(x=>x.disabled=true);dire(L('Accès bloqué pour non-respect des règles jusqu’au ','Access blocked for breaking the rules until ')+new Date(etat.fin).toLocaleString(L('fr-FR','en-GB')))};
+function controle(e){
+  const t=$('q').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let motif='';
+  if(banni())motif='ban';else if(detresse.test(t))motif='aide';else if(interdit.test(t))motif='regle';
+  if(!motif)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(motif==='ban')return;
+  $('q').value='';
+  if(motif==='aide'){dire(L('Tu comptes, et tu n’as pas à rester seul avec ça. En France, appelle le 3114 (gratuit, jour et nuit). En cas de danger immédiat, appelle le 112 et préviens une personne près de toi.','You matter, and you do not have to face this alone. In France, call 3114 (free, day and night). If you are in immediate danger, call 112 and tell someone near you.'));return}
+  etat.n++;
+  if(etat.n>=MAX){etat={n:0,fin:Date.now()+DUREE};save();bloquer()}
+  else{save();dire(L("Message refusé : il ne respecte pas les règles. Avertissement ","Message refused: it breaks the rules. Warning ")+etat.n+' sur '+MAX+'.')}
+}
+addEventListener('submit',controle,true);
+addEventListener('click',e=>{if(e.target.id==='img')controle(e)},true);
+if(banni())bloquer();
+})();
+</script>
+<script>document.querySelectorAll('#idees button').forEach(b=>b.onclick=()=>{const q=document.getElementById('q');q.value=b.textContent;q.focus()})</script>
+<style>#voix[aria-pressed=true]{background:#e11d48;border-color:#e11d48;color:#fff}</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),v=$('voix'),R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R||!window.speechSynthesis){v.hidden=true;return}
+let actif=false,rec=null;
+function fin(msg){actif=false;v.setAttribute('aria-pressed','false');v.textContent=L("Voix","Voice");rec?.abort();speechSynthesis.cancel();if(msg)$('etat').textContent=msg}
+function ecouter(){
+  if(!actif||$('q').disabled)return;
+  rec=new R();rec.lang=document.getElementById('langue').value||L('fr-FR','en-US');let entendu='';
+  rec.onresult=e=>entendu=e.results[0][0].transcript;
+  rec.onerror=e=>{if(e.error!=='aborted')fin(e.error==='no-speech'?L("Je n’ai rien entendu. Retouche Voix.","I heard nothing. Tap Voice again."):L("Micro indisponible (","Microphone unavailable (")+e.error+').')};
+  rec.onend=()=>{if(!actif||!entendu)return;v.textContent=L("Couper la voix","Stop voice");$('q').value=entendu;$('f').requestSubmit()};
+  rec.start();v.textContent=L("J’écoute…","Listening…");
+}
+window.lire=texte=>{
+  if(!actif)return;
+  const u=new SpeechSynthesisUtterance(texte.split('```').filter((_,i)=>i%2===0).join(' '));
+  u.lang=document.getElementById('langue').value||L('fr-FR','en-US');u.onend=ecouter;speechSynthesis.cancel();speechSynthesis.speak(u);
+};
+v.onclick=()=>{
+  if(actif)return fin();
+  if($('go').disabled){$('etat').textContent=L("Attends que l’IA soit prête.","Wait until the AI is ready.");return}
+  actif=true;v.setAttribute('aria-pressed','true');ecouter();
+};
+})();
+</script>
+</body>
+</html>
